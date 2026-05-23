@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<!-- saved from url=(0072)file:///C:/Users/Victor/Downloads/Revisao_Matematica_8ano_Animada_1.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📐 Revisão de Matemática - 8º Ano</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #e8e8e8;
+    line-height: 1.6;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 50px 30px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(100,200,255,0.08) 0%, transparent 70%);
+    animation: girarFundo 20s linear infinite;
+  }
+  @keyframes girarFundo { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  header h1 {
+    font-size: 2.6em;
+    color: #64c8ff;
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-shadow: 0 2px 20px rgba(100,200,255,0.4);
+    position: relative;
+  }
+  header .subtitle {
+    font-size: 1.15em;
+    color: #a0c4d8;
+    font-weight: 500;
+    position: relative;
+  }
+  header .info {
+    margin-top: 12px;
+    font-size: 0.95em;
+    color: #7a96a8;
+    position: relative;
+  }
+
+  .professor-badge {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #1e3a5f, #2c5364);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 1.15em;
+    font-weight: 600;
+    box-shadow: 0 6px 25px rgba(100,200,255,0.2);
+    border: 2px solid rgba(255,215,0,0.4);
+    position: relative;
+  }
+  .avatar-professor {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    border: 2.5px solid #ffd700;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    animation: balancar 4s ease-in-out infinite;
+  }
+  @keyframes balancar {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  .avatar-professor.espelhado { animation: balancarEsp 4s ease-in-out infinite; animation-delay: 2s; }
+  @keyframes balancarEsp {
+    0%, 100% { transform: scaleX(-1) rotate(-4deg); }
+    50% { transform: scaleX(-1) rotate(4deg); }
+  }
+  .professor-badge span {
+    background: linear-gradient(90deg, #fff, #ffd700, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brilhoTexto 4s linear infinite;
+  }
+  @keyframes brilhoTexto {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  .instrucao {
+    background: rgba(100,200,255,0.08);
+    border-radius: 12px;
+    padding: 15px 25px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 1em;
+    color: #c4dde8;
+    border-left: 4px solid #64c8ff;
+  }
+
+  /* SECTION BADGES */
+  .section-badge {
+    background: linear-gradient(135deg, #1e3a5f, #2c5364);
+    color: #64c8ff;
+    padding: 18px 30px;
+    border-radius: 15px;
+    margin: 45px 0 25px 0;
+    text-align: center;
+    font-size: 1.45em;
+    font-weight: 700;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+    border-left: 5px solid #64c8ff;
+    letter-spacing: 0.5px;
+  }
+  .section-badge.s2 { color: #ffb86c; border-left-color: #ffb86c; }
+  .section-badge.s3 { color: #50fa7b; border-left-color: #50fa7b; }
+  .section-badge.s4 { color: #ff79c6; border-left-color: #ff79c6; }
+  .section-badge.s5 { color: #bd93f9; border-left-color: #bd93f9; }
+
+  /* QUESTÃO */
+  .questao {
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .questao:hover { border-color: rgba(100,200,255,0.3); }
+
+  .q-numero {
+    position: absolute;
+    top: -15px;
+    left: 25px;
+    background: #64c8ff;
+    color: #0f2027;
+    padding: 8px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.05em;
+    box-shadow: 0 4px 15px rgba(100,200,255,0.4);
+  }
+  .questao.q5 .q-numero, .questao.q6 .q-numero { background: #ffb86c; color: #2c1810; box-shadow: 0 4px 15px rgba(255,184,108,0.4); }
+  .questao.q7 .q-numero, .questao.q8 .q-numero { background: #50fa7b; color: #0f3018; box-shadow: 0 4px 15px rgba(80,250,123,0.4); }
+  .questao.q9 .q-numero, .questao.q10 .q-numero, .questao.q11 .q-numero, .questao.q12 .q-numero { background: #ff79c6; color: #2c0f1e; box-shadow: 0 4px 15px rgba(255,121,198,0.4); }
+  .questao.q13 .q-numero, .questao.q14 .q-numero, .questao.q15 .q-numero { background: #bd93f9; color: #1a0f2c; box-shadow: 0 4px 15px rgba(189,147,249,0.4); }
+
+  .q-enunciado {
+    background: rgba(255,255,255,0.05);
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-size: 1em;
+    border-left: 3px solid #64c8ff;
+    color: #d4e4ef;
+  }
+  .q-enunciado b { color: #fff; }
+
+  /* EQUAÇÃO DO ENUNCIADO */
+  .equacao-grande {
+    text-align: center;
+    font-size: 2em;
+    padding: 25px;
+    margin: 20px 0;
+    background: linear-gradient(135deg, rgba(100,200,255,0.08), rgba(100,200,255,0.03));
+    border-radius: 15px;
+    border: 2px solid rgba(100,200,255,0.3);
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  /* ANIMATION BOX */
+  .animacao-box {
+    background: rgba(0,0,0,0.25);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    min-height: 150px;
+  }
+
+  .btn-proximo {
+    background: linear-gradient(135deg, #64c8ff, #4d9fff);
+    color: #0f2027;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-size: 1.05em;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 12px 5px;
+    box-shadow: 0 4px 15px rgba(100,200,255,0.4);
+    transition: all 0.3s;
+    font-family: inherit;
+    animation: pulsar 2s ease infinite;
+  }
+  .btn-proximo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100,200,255,0.6);
+  }
+  .btn-proximo:disabled {
+    background: #555;
+    cursor: not-allowed;
+    animation: none;
+    opacity: 0.5;
+    color: #aaa;
+  }
+  @keyframes pulsar {
+    0%, 100% { box-shadow: 0 4px 15px rgba(100,200,255,0.4); }
+    50% { box-shadow: 0 4px 25px rgba(100,200,255,0.7); }
+  }
+  .btn-reset {
+    background: transparent;
+    color: #c4dde8;
+    border: 2px solid rgba(196,221,232,0.4);
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 8px;
+    font-family: inherit;
+    font-size: 0.95em;
+    transition: all 0.3s;
+  }
+  .btn-reset:hover {
+    border-color: #c4dde8;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .contador-passo {
+    display: inline-block;
+    background: rgba(100,200,255,0.15);
+    color: #64c8ff;
+    padding: 7px 18px;
+    border-radius: 25px;
+    font-weight: 600;
+    margin-left: 12px;
+    font-size: 0.9em;
+    border: 1px solid rgba(100,200,255,0.3);
+  }
+
+  /* PASSO */
+  .passo {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 12px 0;
+    text-align: left;
+    border-left: 4px solid #ffd700;
+    opacity: 0;
+    transform: translateX(-25px);
+    transition: all 0.5s ease;
+    font-size: 1em;
+    color: #e8e8e8;
+  }
+  .passo.visivel { opacity: 1; transform: translateX(0); }
+  .passo strong { color: #64c8ff; }
+  .passo .conta {
+    background: rgba(100,200,255,0.12);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-weight: 600;
+    color: #ffd700;
+    display: inline-block;
+    margin: 4px 2px;
+    border: 1px solid rgba(255,215,0,0.3);
+  }
+  .passo .destaque-vermelho {
+    background: rgba(255,80,80,0.15);
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: #ff7676;
+    border: 1px solid rgba(255,80,80,0.3);
+    font-weight: 600;
+  }
+  .passo .destaque-verde {
+    background: rgba(80,250,123,0.12);
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: #50fa7b;
+    border: 1px solid rgba(80,250,123,0.3);
+    font-weight: 600;
+  }
+
+  /* RESPOSTA FINAL */
+  .resposta-final {
+    background: linear-gradient(135deg, #1e5f3e, #2c8364);
+    color: white;
+    padding: 28px;
+    border-radius: 15px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    box-shadow: 0 6px 25px rgba(80,250,123,0.3);
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.6s ease;
+    border: 2px solid rgba(255,215,0,0.4);
+  }
+  .resposta-final.visivel {
+    opacity: 1;
+    transform: scale(1);
+    animation: pulseResp 1.5s ease 0.4s;
+  }
+  @keyframes pulseResp {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  .resposta-final .destaque {
+    font-size: 1.6em;
+    display: block;
+    margin: 10px 0;
+    color: #ffd700;
+    text-shadow: 0 2px 10px rgba(255,215,0,0.3);
+  }
+
+  /* TABELA V/F */
+  .tabela-vf {
+    width: 100%;
+    max-width: 600px;
+    margin: 15px auto;
+    border-collapse: collapse;
+  }
+  .tabela-vf td {
+    padding: 12px 15px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.04);
+  }
+  .tabela-vf td.letra {
+    width: 50px;
+    text-align: center;
+    font-weight: 700;
+    color: #ffd700;
+    font-size: 1.2em;
+  }
+  .tabela-vf td.resposta {
+    width: 60px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.3em;
+  }
+  .tabela-vf td.v { color: #50fa7b; }
+  .tabela-vf td.f { color: #ff7676; }
+
+  /* BALANÇA - Equações */
+  .balanca {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 50px;
+    margin: 30px auto;
+    position: relative;
+    max-width: 600px;
+    height: 200px;
+  }
+  .prato {
+    background: linear-gradient(135deg, #c0c5ce, #65737e);
+    padding: 15px 25px;
+    border-radius: 8px 8px 30px 30px;
+    min-width: 180px;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #2c3e50;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.6s ease;
+    border: 3px solid #65737e;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+  }
+  .balanca-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 30px;
+    background: linear-gradient(135deg, #65737e, #2c3e50);
+    border-radius: 10px;
+  }
+  .balanca-haste {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 50px;
+    background: #65737e;
+  }
+  .balanca-igualdade {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3em;
+    color: #ffd700;
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5);
+  }
+
+  /* PLANO CARTESIANO INTERATIVO */
+  .plano-cartesiano {
+    background: white;
+    border-radius: 12px;
+    margin: 20px auto;
+    max-width: 100%;
+  }
+
+  .quadrante-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    margin: 5px;
+    border-left: 3px solid #64c8ff;
+    font-size: 0.95em;
+  }
+  .quadrante-info.q1 { border-left-color: #50fa7b; }
+  .quadrante-info.q2 { border-left-color: #ffb86c; }
+  .quadrante-info.q3 { border-left-color: #ff79c6; }
+  .quadrante-info.q4 { border-left-color: #bd93f9; }
+  .quadrante-info.eixo { border-left-color: #ffd700; }
+  .quadrante-info.origem { border-left-color: #fff; }
+
+  /* PARES ORDENADOS */
+  .par-ordenado {
+    display: inline-block;
+    background: linear-gradient(135deg, #1e3a5f, #2c5364);
+    color: #64c8ff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    margin: 5px;
+    font-family: 'Consolas', monospace;
+    font-weight: 700;
+    font-size: 1.1em;
+    border: 2px solid rgba(100,200,255,0.3);
+    animation: pop 0.4s ease;
+  }
+  @keyframes pop {
+    0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  /* TRIÂNGULOS SVG */
+  .triangulos-svg {
+    max-width: 600px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+  }
+
+  /* CONFETTI */
+  .confetti {
+    position: fixed;
+    width: 8px; height: 8px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: confettiFall 3s linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-100vh) rotate(0); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 35px;
+    color: #c4dde8;
+    font-size: 1em;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* NAVEGAÇÃO */
+  .nav-questoes {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: rgba(15,32,39,0.95);
+    padding: 15px;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    margin-bottom: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    border: 1px solid rgba(100,200,255,0.3);
+    backdrop-filter: blur(10px);
+  }
+  .nav-questoes button {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 2px solid rgba(100,200,255,0.4);
+    background: transparent;
+    color: #64c8ff;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.25s;
+    font-size: 0.9em;
+  }
+  .nav-questoes button:hover {
+    background: #64c8ff;
+    color: #0f2027;
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(100,200,255,0.6);
+  }
+
+  /* FRAÇÃO */
+  .fracao {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 6px;
+    vertical-align: middle;
+    font-weight: 600;
+  }
+  .fracao .num { padding: 2px 8px; border-bottom: 2px solid currentColor; }
+  .fracao .den { padding: 2px 8px; }
+
+  /* PROBLEMA Q4 */
+  .problema-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin: 15px 0;
+    border-left: 4px solid #ffb86c;
+    font-style: italic;
+    color: #d4e4ef;
+  }
+
+  /* MMC BOX */
+  .mmc-box {
+    display: inline-block;
+    background: rgba(80,250,123,0.08);
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: 2px solid rgba(80,250,123,0.3);
+    margin: 10px 0;
+    font-size: 1.15em;
+    color: #50fa7b;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    header h1 { font-size: 1.8em; }
+    .container { padding: 10px; }
+    .questao { padding: 20px; }
+    .equacao-grande { font-size: 1.4em; }
+    .balanca { gap: 20px; }
+    .prato { min-width: 130px; font-size: 1.1em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>📐 Revisão de Matemática</h1>
+  <div class="subtitle">2º Bimestre · 8º Ano · Ensino Fundamental</div>
+  <div class="info">Equações do 1º Grau · Plano Cartesiano · Congruência de Triângulos</div>
+  <div class="professor-badge">
+    <svg class="avatar-professor" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <rect x="32" y="58" width="16" height="12" fill="#f5c69b"></rect>
+      <ellipse cx="40" cy="38" rx="20" ry="24" fill="#f5c69b"></ellipse>
+      <ellipse cx="40" cy="22" rx="16" ry="10" fill="#f0b885"></ellipse>
+      <path d="M 22 32 Q 20 22 26 18 Q 24 26 24 34 Z" fill="#c0392b"></path>
+      <path d="M 58 32 Q 60 22 54 18 Q 56 26 56 34 Z" fill="#c0392b"></path>
+      <ellipse cx="35" cy="17" rx="3" ry="2" fill="#c0392b"></ellipse>
+      <ellipse cx="42" cy="16" rx="3" ry="2" fill="#c0392b"></ellipse>
+      <ellipse cx="32" cy="34" rx="3" ry="1.2" fill="#a93226"></ellipse>
+      <ellipse cx="48" cy="34" rx="3" ry="1.2" fill="#a93226"></ellipse>
+      <circle cx="32" cy="38" r="2" fill="#2c3e50"></circle>
+      <circle cx="48" cy="38" r="2" fill="#2c3e50"></circle>
+      <circle cx="32.7" cy="37.3" r="0.6" fill="white"></circle>
+      <circle cx="48.7" cy="37.3" r="0.6" fill="white"></circle>
+      <path d="M 40 40 Q 38 46 40 48 Q 42 46 40 40" fill="#e8a87c"></path>
+      <ellipse cx="36" cy="50" rx="3" ry="1.5" fill="#c0392b"></ellipse>
+      <ellipse cx="44" cy="50" rx="3" ry="1.5" fill="#c0392b"></ellipse>
+      <path d="M 36 53 Q 40 56 44 53" stroke="#8b4513" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      <path d="M 22 48 Q 20 55 24 62 Q 28 67 40 68 Q 52 67 56 62 Q 60 55 58 48 Q 56 56 50 60 Q 44 62 40 62 Q 36 62 30 60 Q 24 56 22 48 Z" fill="#c0392b"></path>
+      <ellipse cx="19" cy="40" rx="2.5" ry="4" fill="#f5c69b"></ellipse>
+      <ellipse cx="61" cy="40" rx="2.5" ry="4" fill="#f5c69b"></ellipse>
+    </svg>
+    <span>Professor Victor Thome</span>
+    <svg class="avatar-professor espelhado" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <rect x="32" y="58" width="16" height="12" fill="#f5c69b"></rect>
+      <ellipse cx="40" cy="38" rx="20" ry="24" fill="#f5c69b"></ellipse>
+      <ellipse cx="40" cy="22" rx="16" ry="10" fill="#f0b885"></ellipse>
+      <path d="M 22 32 Q 20 22 26 18 Q 24 26 24 34 Z" fill="#c0392b"></path>
+      <path d="M 58 32 Q 60 22 54 18 Q 56 26 56 34 Z" fill="#c0392b"></path>
+      <ellipse cx="35" cy="17" rx="3" ry="2" fill="#c0392b"></ellipse>
+      <ellipse cx="42" cy="16" rx="3" ry="2" fill="#c0392b"></ellipse>
+      <ellipse cx="32" cy="34" rx="3" ry="1.2" fill="#a93226"></ellipse>
+      <ellipse cx="48" cy="34" rx="3" ry="1.2" fill="#a93226"></ellipse>
+      <circle cx="32" cy="38" r="2" fill="#2c3e50"></circle>
+      <circle cx="48" cy="38" r="2" fill="#2c3e50"></circle>
+      <circle cx="32.7" cy="37.3" r="0.6" fill="white"></circle>
+      <circle cx="48.7" cy="37.3" r="0.6" fill="white"></circle>
+      <path d="M 40 40 Q 38 46 40 48 Q 42 46 40 40" fill="#e8a87c"></path>
+      <ellipse cx="36" cy="50" rx="3" ry="1.5" fill="#c0392b"></ellipse>
+      <ellipse cx="44" cy="50" rx="3" ry="1.5" fill="#c0392b"></ellipse>
+      <path d="M 36 53 Q 40 56 44 53" stroke="#8b4513" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      <path d="M 22 48 Q 20 55 24 62 Q 28 67 40 68 Q 52 67 56 62 Q 60 55 58 48 Q 56 56 50 60 Q 44 62 40 62 Q 36 62 30 60 Q 24 56 22 48 Z" fill="#c0392b"></path>
+      <ellipse cx="19" cy="40" rx="2.5" ry="4" fill="#f5c69b"></ellipse>
+      <ellipse cx="61" cy="40" rx="2.5" ry="4" fill="#f5c69b"></ellipse>
+    </svg>
+  </div>
+</header>
+
+<div class="instrucao">
+  💡 Em cada questão, clique no botão <strong style="color:#64c8ff;">▶ Próximo passo</strong> para acompanhar a resolução no seu ritmo.
+</div>
+
+<div class="nav-questoes">
+  <button onclick="irPara(1)">1</button>
+  <button onclick="irPara(2)">2</button>
+  <button onclick="irPara(3)">3</button>
+  <button onclick="irPara(4)">4</button>
+  <button onclick="irPara(5)">5</button>
+  <button onclick="irPara(6)">6</button>
+  <button onclick="irPara(7)">7</button>
+  <button onclick="irPara(8)">8</button>
+  <button onclick="irPara(9)">9</button>
+  <button onclick="irPara(10)">10</button>
+  <button onclick="irPara(11)">11</button>
+  <button onclick="irPara(12)">12</button>
+  <button onclick="irPara(13)">13</button>
+  <button onclick="irPara(14)">14</button>
+  <button onclick="irPara(15)">15</button>
+</div>
+
+<!-- ============ EQUAÇÕES 1º GRAU ============ -->
+<div class="section-badge">⚖️ Equações do 1º Grau (Q1 a Q4)</div>
+
+<!-- Q1 -->
+<div class="questao q1" id="q1">
+  <div class="q-numero">Questão 1</div>
+  <div class="q-enunciado">
+    Indique se cada afirmação é <b>VERDADEIRA (V)</b> ou <b>FALSA (F)</b>:
+    <table class="tabela-vf" style="margin-top:10px;">
+      <tbody><tr><td><b>a)</b></td><td>Em uma equação, podemos somar ou subtrair o mesmo número nos dois lados sem alterar a solução.</td></tr>
+      <tr><td><b>b)</b></td><td>Ao multiplicar os dois lados de uma equação por zero, a equação continua tendo a mesma solução.</td></tr>
+      <tr><td><b>c)</b></td><td>Em uma equação do 1º grau, o expoente da variável é sempre igual a 1.</td></tr>
+      <tr><td><b>d)</b></td><td>Se uma equação tem como solução x = 5, então essa é a única solução possível.</td></tr>
+    </tbody></table>
+  </div>
+  <div class="animacao-box">
+    <table class="tabela-vf" id="tabela1"><tbody><tr><td class="letra">a)</td><td>Somar/subtrair o mesmo número nos dois lados não altera a solução.</td><td class="resposta v">V ✓</td></tr></tbody><tbody><tr><td class="letra">b)</td><td>Multiplicar por zero mantém a mesma solução.</td><td class="resposta f">F ✗</td></tr></tbody><tbody><tr><td class="letra">c)</td><td>O expoente da variável é sempre 1.</td><td class="resposta v">V ✓</td></tr></tbody><tbody><tr><td class="letra">d)</td><td>Se x = 5 é solução, é a única possível.</td><td class="resposta v">V ✓</td></tr></tbody></table>
+    <div style="margin-top:15px;">
+      <button class="btn-proximo" id="btn1" onclick="passo1()" disabled="">✅ Concluído!</button>
+      <button class="btn-reset" onclick="reset1()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont1">Passo 4/4</span>
+    </div>
+  </div>
+  <div id="passos1"><div class="passo visivel">🔍 <strong>Item (a) — VERDADEIRO:</strong> Esta é uma das <span class="conta">propriedades fundamentais</span> das equações. Se a = b, então a + c = b + c (princípio aditivo).</div><div class="passo visivel">⚠️ <strong>Item (b) — FALSO:</strong> Ao multiplicar por zero, ambos os lados viram <span class="destaque-vermelho">0 = 0</span> (sempre verdadeiro). Perdemos a equação original — qualquer x seria solução. <b>Nunca multiplique por zero!</b></div><div class="passo visivel">🔍 <strong>Item (c) — VERDADEIRO:</strong> Por definição, equação do <span class="conta">1º grau</span> tem variável com expoente 1. Se fosse x², seria do 2º grau.</div><div class="passo visivel">🔍 <strong>Item (d) — VERDADEIRO:</strong> Toda equação do 1º grau com uma incógnita tem <span class="destaque-verde">no máximo uma única solução</span>.</div></div>
+  <div class="resposta-final visivel" id="resp1">
+    🎯 Resposta:
+    <span class="destaque">a) V — b) F — c) V — d) V</span>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="questao q2" id="q2">
+  <div class="q-numero">Questão 2</div>
+  <div class="q-enunciado">
+    Um aluno tentou resolver a equação abaixo, mas cometeu um <b>ERRO</b>. Identifique o passo errado, explique e corrija:
+  </div>
+  <div class="equacao-grande">3(x − 4) = 2x + 1</div>
+  <div class="animacao-box">
+    <div style="text-align:left; max-width:500px; margin:0 auto; font-family:&#39;Consolas&#39;,monospace; font-size:1.1em; line-height:2;">
+      <div id="aluno-passo1"><b style="color:#ff7676;">❌ Passo 1 (ERRADO):</b> 3x − 4 = 2x + 1</div>
+      <div id="aluno-passo2"><b>Passo 2:</b> 3x − 2x = 1 + 4</div>
+      <div id="aluno-passo3"><b>Passo 3:</b> x = 5</div>
+    </div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn2" onclick="passo2()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset2()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont2">Passo 3/5</span>
+    </div>
+  </div>
+  <div id="passos2"><div class="passo visivel">🔍 <strong>Passo 1:</strong> Analisamos a resolução do aluno. A equação original é <span class="conta">3(x − 4) = 2x + 1</span></div><div class="passo visivel">⚠️ <strong>Passo 2 — ERRO ENCONTRADO!</strong> Na propriedade distributiva, o 3 deve multiplicar <b>CADA termo</b> dentro do parêntese: <span class="destaque-vermelho">3·x − 3·4 = 3x − 12</span> (e não 3x − 4)</div><div class="passo visivel">✏️ <strong>Passo 3 — Correção:</strong> A equação correta é <span class="conta">3x − 12 = 2x + 1</span></div></div>
+  <div class="resposta-final" id="resp2">
+    🎯 Resposta:
+    <span class="destaque">x = 13</span>
+    Erro no Passo 1: distributiva aplicada de forma incorreta
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="questao q3" id="q3">
+  <div class="q-numero">Questão 3</div>
+  <div class="q-enunciado">
+    Determine o valor de x na equação abaixo, mostrando todos os passos:
+  </div>
+  <div class="equacao-grande">5x − 8 = 2x + 7</div>
+  <div class="animacao-box">
+    <div class="balanca">
+      <div class="prato" id="prato3-esq">5x − 8</div>
+      <div class="balanca-igualdade">=</div>
+      <div class="prato" id="prato3-dir">2x + 7</div>
+      <div class="balanca-haste"></div>
+      <div class="balanca-base"></div>
+    </div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn3" onclick="passo3()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset3()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont3">Passo 0/4</span>
+    </div>
+  </div>
+  <div id="passos3"></div>
+  <div class="resposta-final" id="resp3">
+    🎯 Resposta:
+    <span class="destaque">x = 5</span>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="questao q4" id="q4">
+  <div class="q-numero">Questão 4</div>
+  <div class="q-enunciado">
+    Crie uma situação-problema cujo modelo matemático seja a equação abaixo. Em seguida, resolva-a:
+  </div>
+  <div class="equacao-grande">2x + 5 = 17</div>
+  <div class="animacao-box">
+    <div id="problema4"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn4" onclick="passo4()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset4()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont4">Passo 0/5</span>
+    </div>
+  </div>
+  <div id="passos4"></div>
+  <div class="resposta-final" id="resp4">
+    🎯 Resposta:
+    <span class="destaque">x = 6 (cada caderno R$ 6,00)</span>
+  </div>
+</div>
+
+<!-- ============ DISTRIBUTIVA ============ -->
+<div class="section-badge s2">📦 Propriedade Distributiva (Q5 e Q6)</div>
+
+<!-- Q5 -->
+<div class="questao q5" id="q5">
+  <div class="q-numero">Questão 5</div>
+  <div class="q-enunciado">
+    Resolva aplicando a propriedade distributiva no primeiro membro:
+  </div>
+  <div class="equacao-grande">4(x − 2) = 2x + 8</div>
+  <div class="animacao-box">
+    <div id="distr5" style="font-size:1.4em; min-height:50px; font-family:&#39;Cambria Math&#39;,serif;"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn5" onclick="passo5()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset5()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont5">Passo 0/5</span>
+    </div>
+  </div>
+  <div id="passos5"></div>
+  <div class="resposta-final" id="resp5">
+    🎯 Resposta:
+    <span class="destaque">x = 8</span>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="questao q6" id="q6">
+  <div class="q-numero">Questão 6</div>
+  <div class="q-enunciado">
+    ⚠️ <b>Atenção aos sinais negativos antes dos parênteses</b> — eles trocam o sinal de TODOS os termos:
+  </div>
+  <div class="equacao-grande">3x − 2(x − 5) = 4 − (x + 1)</div>
+  <div class="animacao-box">
+    <div id="distr6" style="font-size:1.3em; min-height:50px; font-family:&#39;Cambria Math&#39;,serif;"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn6" onclick="passo6()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset6()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont6">Passo 0/6</span>
+    </div>
+  </div>
+  <div id="passos6"></div>
+  <div class="resposta-final" id="resp6">
+    🎯 Resposta:
+    <span class="destaque">x = −7/2 = −3,5</span>
+  </div>
+</div>
+
+<!-- ============ EQUAÇÕES COM FRAÇÕES ============ -->
+<div class="section-badge s3">➗ Equações com Frações (Q7 e Q8)</div>
+
+<!-- Q7 -->
+<div class="questao q7" id="q7">
+  <div class="q-numero">Questão 7</div>
+  <div class="q-enunciado">
+    Determine o valor de x usando o <b>método do MMC dos denominadores</b>:
+  </div>
+  <div class="equacao-grande">
+    <span class="fracao"><span class="num">x</span><span class="den">4</span></span>
+    +
+    <span class="fracao"><span class="num">x</span><span class="den">3</span></span>
+    = 7
+  </div>
+  <div class="animacao-box">
+    <div id="frac7" style="font-size:1.3em; min-height:50px; font-family:&#39;Cambria Math&#39;,serif;"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn7" onclick="passo7()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset7()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont7">Passo 0/5</span>
+    </div>
+  </div>
+  <div id="passos7"></div>
+  <div class="resposta-final" id="resp7">
+    🎯 Resposta:
+    <span class="destaque">x = 12</span>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="questao q8" id="q8">
+  <div class="q-numero">Questão 8</div>
+  <div class="q-enunciado">
+    📚 Uma escola arrecadou <b>x livros</b>: 1/4 doados pelo 6º ano, 2/5 pelo 7º ano e <b>21 livros</b> pelo 8º ano. Quantos livros no total?
+  </div>
+  <div class="animacao-box">
+    <div id="prob8" style="font-size:1.3em; min-height:80px;"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn8" onclick="passo8()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset8()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont8">Passo 0/6</span>
+    </div>
+  </div>
+  <div id="passos8"></div>
+  <div class="resposta-final" id="resp8">
+    🎯 Resposta:
+    <span class="destaque">60 livros</span>
+  </div>
+</div>
+
+<!-- ============ PLANO CARTESIANO ============ -->
+<div class="section-badge s4">📍 Plano Cartesiano (Q9 a Q12)</div>
+
+<!-- Q9 -->
+<div class="questao q9" id="q9">
+  <div class="q-numero">Questão 9</div>
+  <div class="q-enunciado">
+    Identifique as coordenadas dos 4 pontos marcados no plano cartesiano:
+  </div>
+  <div class="animacao-box">
+    <svg class="plano-cartesiano" viewBox="0 0 500 480" xmlns="http://www.w3.org/2000/svg">
+      <!-- Grade -->
+      <defs>
+        <pattern id="grade9" width="35" height="35" patternUnits="userSpaceOnUse">
+          <path d="M 35 0 L 0 0 0 35" fill="none" stroke="#dde4ec" stroke-width="0.5"></path>
+        </pattern>
+      </defs>
+      <rect width="500" height="480" fill="#f8fafc"></rect>
+      <rect width="500" height="480" fill="url(#grade9)"></rect>
+      <!-- Eixos -->
+      <line x1="0" y1="240" x2="500" y2="240" stroke="#2c3e50" stroke-width="2"></line>
+      <line x1="210" y1="0" x2="210" y2="480" stroke="#2c3e50" stroke-width="2"></line>
+      <!-- Setas -->
+      <polygon points="495,240 485,235 485,245" fill="#2c3e50"></polygon>
+      <polygon points="210,5 205,15 215,15" fill="#2c3e50"></polygon>
+      <text x="490" y="258" font-size="14" fill="#2c3e50" font-style="italic">x</text>
+      <text x="195" y="15" font-size="14" fill="#2c3e50" font-style="italic">y</text>
+      <!-- Números eixo x -->
+      <g font-size="11" fill="#566573" text-anchor="middle">
+        <text x="245" y="258">1</text><text x="280" y="258">2</text><text x="315" y="258">3</text>
+        <text x="350" y="258">4</text><text x="385" y="258">5</text><text x="420" y="258">6</text><text x="455" y="258">7</text>
+        <text x="175" y="258">-1</text><text x="140" y="258">-2</text><text x="105" y="258">-3</text>
+        <text x="70" y="258">-4</text><text x="35" y="258">-5</text>
+      </g>
+      <!-- Números eixo y -->
+      <g font-size="11" fill="#566573" text-anchor="end">
+        <text x="205" y="210">1</text><text x="205" y="175">2</text><text x="205" y="140">3</text>
+        <text x="205" y="105">4</text><text x="205" y="70">5</text><text x="205" y="35">6</text>
+        <text x="205" y="280">-1</text><text x="205" y="315">-2</text><text x="205" y="350">-3</text>
+        <text x="205" y="385">-4</text><text x="205" y="420">-5</text>
+      </g>
+      <!-- Pontos -->
+      <g id="ponto-P">
+        <circle cx="70" cy="170" r="6" fill="#e74c3c"></circle>
+        <text x="55" y="160" font-size="16" fill="#2c3e50" font-weight="bold">P</text>
+      </g>
+      <g id="ponto-Q">
+        <circle cx="315" cy="65" r="6" fill="#3498db"></circle>
+        <text x="325" y="60" font-size="16" fill="#2c3e50" font-weight="bold">Q</text>
+      </g>
+      <g id="ponto-R">
+        <circle cx="140" cy="345" r="6" fill="#27ae60"></circle>
+        <text x="125" y="370" font-size="16" fill="#2c3e50" font-weight="bold">R</text>
+      </g>
+      <g id="ponto-S">
+        <circle cx="385" cy="275" r="6" fill="#9b59b6"></circle>
+        <text x="395" y="290" font-size="16" fill="#2c3e50" font-weight="bold">S</text>
+      </g>
+      <!-- Linhas de leitura (aparecem na animação) -->
+      <g id="linhas9" style="opacity:0;">
+        <line x1="70" y1="240" x2="70" y2="170" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,4"></line>
+        <line x1="210" y1="170" x2="70" y2="170" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,4"></line>
+        <line x1="315" y1="240" x2="315" y2="65" stroke="#3498db" stroke-width="1.5" stroke-dasharray="4,4"></line>
+        <line x1="210" y1="65" x2="315" y2="65" stroke="#3498db" stroke-width="1.5" stroke-dasharray="4,4"></line>
+        <line x1="140" y1="240" x2="140" y2="345" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="4,4"></line>
+        <line x1="210" y1="345" x2="140" y2="345" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="4,4"></line>
+        <line x1="385" y1="240" x2="385" y2="275" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="4,4"></line>
+        <line x1="210" y1="275" x2="385" y2="275" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="4,4"></line>
+      </g>
+    </svg>
+    <div id="pares9" style="margin-top:15px;"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn9" onclick="passo9()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset9()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont9">Passo 0/5</span>
+    </div>
+  </div>
+  <div id="passos9"></div>
+  <div class="resposta-final" id="resp9">
+    🎯 Resposta:
+    <span class="destaque">P(−4, 2) · Q(3, 5) · R(−2, −3) · S(5, −1)</span>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="questao q10" id="q10">
+  <div class="q-numero">Questão 10</div>
+  <div class="q-enunciado">
+    Sem desenhar, classifique cada ponto: A(6, 0); B(−2, 7); C(−4, −5); D(0, 0); E(0, −3); F(8, 4).
+  </div>
+  <div class="animacao-box">
+    <div id="quadrantes10"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn10" onclick="passo10()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset10()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont10">Passo 0/7</span>
+    </div>
+  </div>
+  <div id="passos10"></div>
+  <div class="resposta-final" id="resp10">
+    🎯 Resposta:
+    <span class="destaque">A: eixo x · B: 2º Q · C: 3º Q · D: origem · E: eixo y · F: 1º Q</span>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="questao q11" id="q11">
+  <div class="q-numero">Questão 11</div>
+  <div class="q-enunciado">
+    Encontre TODOS os pares (x, y), com x e y <b>inteiros não negativos</b>, soluções da equação:
+  </div>
+  <div class="equacao-grande">x + 2y = 10</div>
+  <div class="animacao-box">
+    <div id="pares11"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn11" onclick="passo11()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset11()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont11">Passo 0/8</span>
+    </div>
+  </div>
+  <div id="passos11"></div>
+  <div class="resposta-final" id="resp11">
+    🎯 Resposta:
+    <span class="destaque">6 pares: (10,0), (8,1), (6,2), (4,3), (2,4), (0,5)</span>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="questao q12" id="q12">
+  <div class="q-numero">Questão 12</div>
+  <div class="q-enunciado">
+    Retângulo com vértices A(−1,1), B(5,1), C(5,4), D(−1,4). Calcule o <b>perímetro</b> e a <b>área</b> (1 unidade = 1 cm):
+  </div>
+  <div class="animacao-box">
+    <svg class="plano-cartesiano" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="grade12" width="35" height="35" patternUnits="userSpaceOnUse">
+          <path d="M 35 0 L 0 0 0 35" fill="none" stroke="#dde4ec" stroke-width="0.5"></path>
+        </pattern>
+      </defs>
+      <rect width="500" height="380" fill="#f8fafc"></rect>
+      <rect width="500" height="380" fill="url(#grade12)"></rect>
+      <line x1="0" y1="300" x2="500" y2="300" stroke="#2c3e50" stroke-width="2"></line>
+      <line x1="140" y1="0" x2="140" y2="380" stroke="#2c3e50" stroke-width="2"></line>
+      <polygon points="495,300 485,295 485,305" fill="#2c3e50"></polygon>
+      <polygon points="140,5 135,15 145,15" fill="#2c3e50"></polygon>
+      <text x="490" y="320" font-size="14" fill="#2c3e50" font-style="italic">x</text>
+      <text x="125" y="15" font-size="14" fill="#2c3e50" font-style="italic">y</text>
+      <!-- Números -->
+      <g font-size="11" fill="#566573" text-anchor="middle">
+        <text x="175" y="318">1</text><text x="210" y="318">2</text><text x="245" y="318">3</text>
+        <text x="280" y="318">4</text><text x="315" y="318">5</text><text x="350" y="318">6</text>
+        <text x="105" y="318">-1</text><text x="70" y="318">-2</text>
+      </g>
+      <g font-size="11" fill="#566573" text-anchor="end">
+        <text x="135" y="270">1</text><text x="135" y="235">2</text><text x="135" y="200">3</text>
+        <text x="135" y="165">4</text><text x="135" y="130">5</text>
+      </g>
+      <!-- Retângulo -->
+      <rect x="105" y="160" width="210" height="105" fill="#d4f1e5" stroke="#27ae60" stroke-width="2.5" id="ret12"></rect>
+      <!-- Vértices -->
+      <circle cx="105" cy="265" r="5" fill="#2c3e50"></circle>
+      <text x="90" y="285" font-size="14" font-weight="bold" fill="#2c3e50">A</text>
+      <circle cx="315" cy="265" r="5" fill="#2c3e50"></circle>
+      <text x="320" y="285" font-size="14" font-weight="bold" fill="#2c3e50">B</text>
+      <circle cx="315" cy="160" r="5" fill="#2c3e50"></circle>
+      <text x="320" y="155" font-size="14" font-weight="bold" fill="#2c3e50">C</text>
+      <circle cx="105" cy="160" r="5" fill="#2c3e50"></circle>
+      <text x="90" y="155" font-size="14" font-weight="bold" fill="#2c3e50">D</text>
+      <!-- Medidas (aparecem na animação) -->
+      <g id="medidas12" style="opacity:0;">
+        <text x="210" y="282" font-size="14" font-weight="bold" fill="#e74c3c" text-anchor="middle">6 cm</text>
+        <text x="335" y="215" font-size="14" font-weight="bold" fill="#3498db">3 cm</text>
+      </g>
+    </svg>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn12" onclick="passo12()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset12()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont12">Passo 0/5</span>
+    </div>
+  </div>
+  <div id="passos12"></div>
+  <div class="resposta-final" id="resp12">
+    🎯 Resposta:
+    <span class="destaque">Perímetro = 18 cm · Área = 18 cm²</span>
+  </div>
+</div>
+
+<!-- ============ CONGRUÊNCIA DE TRIÂNGULOS ============ -->
+<div class="section-badge s5">🔺 Congruência de Triângulos (Q13 a Q15)</div>
+
+<!-- Q13 -->
+<div class="questao q13" id="q13">
+  <div class="q-numero">Questão 13</div>
+  <div class="q-enunciado">
+    Sobre os casos de congruência, indique V ou F:
+    <table class="tabela-vf" style="margin-top:10px;">
+      <tbody><tr><td><b>a)</b></td><td>Se dois triângulos têm os três lados iguais, são congruentes (caso LLL).</td></tr>
+      <tr><td><b>b)</b></td><td>No caso LAL, basta ter dois lados iguais e qualquer ângulo igual em qualquer posição.</td></tr>
+      <tr><td><b>c)</b></td><td>No caso ALA, o lado congruente deve estar entre os dois ângulos.</td></tr>
+      <tr><td><b>d)</b></td><td>Se três ângulos são iguais (caso AAA), os triângulos são sempre congruentes.</td></tr>
+    </tbody></table>
+  </div>
+  <div class="animacao-box">
+    <table class="tabela-vf" id="tabela13"></table>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn13" onclick="passo13()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset13()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont13">Passo 0/4</span>
+    </div>
+  </div>
+  <div id="passos13"></div>
+  <div class="resposta-final" id="resp13">
+    🎯 Resposta:
+    <span class="destaque">a) V — b) F — c) V — d) F</span>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="questao q14" id="q14">
+  <div class="q-numero">Questão 14</div>
+  <div class="q-enunciado">
+    Os triângulos abaixo são congruentes pelo caso LAL. Sabendo que AB e DE são lados correspondentes, determine x e a medida do lado:
+  </div>
+  <div class="animacao-box">
+    <svg class="triangulos-svg" viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg">
+      <!-- Triângulo ABC -->
+      <polygon points="60,210 240,210 150,40" fill="#e8f4f8" stroke="#2c3e50" stroke-width="2"></polygon>
+      <text x="50" y="225" font-size="16" font-weight="bold" fill="#2c3e50">A</text>
+      <text x="245" y="225" font-size="16" font-weight="bold" fill="#2c3e50">B</text>
+      <text x="145" y="35" font-size="16" font-weight="bold" fill="#2c3e50">C</text>
+      <!-- Marcações lado AC -->
+      <line x1="95" y1="135" x2="115" y2="125" stroke="#e74c3c" stroke-width="2"></line>
+      <line x1="100" y1="140" x2="120" y2="130" stroke="#e74c3c" stroke-width="2"></line>
+      <!-- Ângulo A -->
+      <path d="M 80 210 A 20 20 0 0 0 75 192" fill="none" stroke="#3498db" stroke-width="2"></path>
+      <!-- Marcação lado AB -->
+      <line x1="148" y1="205" x2="148" y2="215" stroke="#2c3e50" stroke-width="2"></line>
+      <text x="135" y="240" font-size="14" font-weight="bold" fill="#e74c3c">2x + 1</text>
+      
+      <!-- Triângulo DEF -->
+      <polygon points="350,210 530,210 440,40" fill="#fff5e6" stroke="#2c3e50" stroke-width="2"></polygon>
+      <text x="340" y="225" font-size="16" font-weight="bold" fill="#2c3e50">D</text>
+      <text x="535" y="225" font-size="16" font-weight="bold" fill="#2c3e50">E</text>
+      <text x="435" y="35" font-size="16" font-weight="bold" fill="#2c3e50">F</text>
+      <!-- Marcações lado DF -->
+      <line x1="385" y1="135" x2="405" y2="125" stroke="#e74c3c" stroke-width="2"></line>
+      <line x1="390" y1="140" x2="410" y2="130" stroke="#e74c3c" stroke-width="2"></line>
+      <!-- Ângulo D -->
+      <path d="M 370 210 A 20 20 0 0 0 365 192" fill="none" stroke="#3498db" stroke-width="2"></path>
+      <!-- Marcação lado DE -->
+      <line x1="438" y1="205" x2="438" y2="215" stroke="#2c3e50" stroke-width="2"></line>
+      <text x="425" y="240" font-size="14" font-weight="bold" fill="#3498db">x + 9</text>
+    </svg>
+    <div style="margin-top:15px;">
+      <span class="quadrante-info">📏 AB = <b style="color:#ff7676;">2x + 1</b></span>
+      <span class="quadrante-info">📏 DE = <b style="color:#64c8ff;">x + 9</b></span>
+    </div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn14" onclick="passo14()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset14()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont14">Passo 0/5</span>
+    </div>
+  </div>
+  <div id="passos14"></div>
+  <div class="resposta-final" id="resp14">
+    🎯 Resposta:
+    <span class="destaque">x = 8 · Medida do lado = 17 cm</span>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="questao q15" id="q15">
+  <div class="q-numero">Questão 15</div>
+  <div class="q-enunciado">
+    Quadrilátero ABCD com diagonal AC formando triângulos ABC e ACD. Sabe-se que <b>AB ≡ CD</b> e <b>BC ≡ AD</b>. Mostre a congruência dos triângulos. 💡 Dica: pense no lado AC.
+  </div>
+  <div class="animacao-box">
+    <svg class="triangulos-svg" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- Quadrilátero -->
+      <polygon points="80,250 420,250 380,60 120,60" fill="#f0f4f8" stroke="#2c3e50" stroke-width="2"></polygon>
+      <!-- Diagonal AC -->
+      <line x1="80" y1="250" x2="380" y2="60" stroke="#9b59b6" stroke-width="3" stroke-dasharray="6,3" id="diagonal15"></line>
+      <!-- Vértices -->
+      <circle cx="80" cy="250" r="5" fill="#2c3e50"></circle>
+      <text x="62" y="275" font-size="18" font-weight="bold" fill="#2c3e50">A</text>
+      <circle cx="420" cy="250" r="5" fill="#2c3e50"></circle>
+      <text x="430" y="275" font-size="18" font-weight="bold" fill="#2c3e50">B</text>
+      <circle cx="380" cy="60" r="5" fill="#2c3e50"></circle>
+      <text x="390" y="55" font-size="18" font-weight="bold" fill="#2c3e50">C</text>
+      <circle cx="120" cy="60" r="5" fill="#2c3e50"></circle>
+      <text x="100" y="55" font-size="18" font-weight="bold" fill="#2c3e50">D</text>
+      <!-- Marcações AB ≡ CD (uma marca) -->
+      <line x1="245" y1="246" x2="245" y2="254" stroke="#e74c3c" stroke-width="2.5"></line>
+      <line x1="245" y1="56" x2="245" y2="64" stroke="#e74c3c" stroke-width="2.5"></line>
+      <!-- Marcações BC ≡ AD (duas marcas) -->
+      <line x1="395" y1="145" x2="405" y2="170" stroke="#3498db" stroke-width="2.5"></line>
+      <line x1="400" y1="140" x2="410" y2="165" stroke="#3498db" stroke-width="2.5"></line>
+      <line x1="95" y1="145" x2="105" y2="170" stroke="#3498db" stroke-width="2.5"></line>
+      <line x1="100" y1="140" x2="110" y2="165" stroke="#3498db" stroke-width="2.5"></line>
+    </svg>
+    <div id="info15" style="margin-top:15px;"></div>
+    <div style="margin-top:20px;">
+      <button class="btn-proximo" id="btn15" onclick="passo15()">▶ Próximo passo</button>
+      <button class="btn-reset" onclick="reset15()">↺ Reiniciar</button>
+      <span class="contador-passo" id="cont15">Passo 0/5</span>
+    </div>
+  </div>
+  <div id="passos15"></div>
+  <div class="resposta-final" id="resp15">
+    🎯 Resposta:
+    <span class="destaque">Congruentes pelo caso LLL</span>
+    AC é lado comum (propriedade reflexiva)
+  </div>
+</div>
+
+<footer>
+  📐 <strong>Aula preparada pelo Professor Victor Thome</strong> · Bons estudos! 🚀
+</footer>
+
+</div>
+
+<script>
+// ===== UTILIDADES =====
+function irPara(n) {
+  document.getElementById('q' + n).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function adicionarPasso(containerId, texto) {
+  const container = document.getElementById(containerId);
+  const div = document.createElement('div');
+  div.className = 'passo';
+  div.innerHTML = texto;
+  container.appendChild(div);
+  setTimeout(() => div.classList.add('visivel'), 50);
+}
+
+function mostrarResposta(id) {
+  document.getElementById(id).classList.add('visivel');
+  lancarConfetti();
+}
+
+function lancarConfetti() {
+  const cores = ['#64c8ff', '#ffd700', '#50fa7b', '#ff79c6', '#bd93f9', '#ffb86c'];
+  for (let i = 0; i < 30; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = cores[Math.floor(Math.random() * cores.length)];
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3500);
+  }
+}
+
+function atualizarContador(id, atual, total) {
+  document.getElementById('cont' + id).textContent = `Passo ${atual}/${total}`;
+  if (atual >= total) {
+    const btn = document.getElementById('btn' + id);
+    btn.disabled = true;
+    btn.textContent = '✅ Concluído!';
+  }
+}
+
+function resetarBotao(id, total) {
+  const btn = document.getElementById('btn' + id);
+  btn.disabled = false;
+  btn.textContent = '▶ Próximo passo';
+  document.getElementById('cont' + id).textContent = `Passo 0/${total}`;
+}
+
+const estado = {};
+for (let i = 1; i <= 15; i++) estado[i] = 0;
+
+// =========================================
+// Q1 - V/F EQUAÇÕES
+// =========================================
+function passo1() {
+  estado[1]++;
+  const p = estado[1];
+  const tab = document.getElementById('tabela1');
+  if (p === 1) {
+    tab.innerHTML = `<tr><td class="letra">a)</td><td>Somar/subtrair o mesmo número nos dois lados não altera a solução.</td><td class="resposta v">V ✓</td></tr>`;
+    adicionarPasso('passos1', '🔍 <strong>Item (a) — VERDADEIRO:</strong> Esta é uma das <span class="conta">propriedades fundamentais</span> das equações. Se a = b, então a + c = b + c (princípio aditivo).');
+  } else if (p === 2) {
+    tab.innerHTML += `<tr><td class="letra">b)</td><td>Multiplicar por zero mantém a mesma solução.</td><td class="resposta f">F ✗</td></tr>`;
+    adicionarPasso('passos1', '⚠️ <strong>Item (b) — FALSO:</strong> Ao multiplicar por zero, ambos os lados viram <span class="destaque-vermelho">0 = 0</span> (sempre verdadeiro). Perdemos a equação original — qualquer x seria solução. <b>Nunca multiplique por zero!</b>');
+  } else if (p === 3) {
+    tab.innerHTML += `<tr><td class="letra">c)</td><td>O expoente da variável é sempre 1.</td><td class="resposta v">V ✓</td></tr>`;
+    adicionarPasso('passos1', '🔍 <strong>Item (c) — VERDADEIRO:</strong> Por definição, equação do <span class="conta">1º grau</span> tem variável com expoente 1. Se fosse x², seria do 2º grau.');
+  } else if (p === 4) {
+    tab.innerHTML += `<tr><td class="letra">d)</td><td>Se x = 5 é solução, é a única possível.</td><td class="resposta v">V ✓</td></tr>`;
+    adicionarPasso('passos1', '🔍 <strong>Item (d) — VERDADEIRO:</strong> Toda equação do 1º grau com uma incógnita tem <span class="destaque-verde">no máximo uma única solução</span>.');
+    mostrarResposta('resp1');
+  }
+  atualizarContador(1, p, 4);
+}
+
+function reset1() {
+  estado[1] = 0;
+  document.getElementById('tabela1').innerHTML = '';
+  document.getElementById('passos1').innerHTML = '';
+  document.getElementById('resp1').classList.remove('visivel');
+  resetarBotao(1, 4);
+}
+
+// =========================================
+// Q2 - ERRO DO ALUNO
+// =========================================
+function passo2() {
+  estado[2]++;
+  const p = estado[2];
+  if (p === 1) {
+    adicionarPasso('passos2', '🔍 <strong>Passo 1:</strong> Analisamos a resolução do aluno. A equação original é <span class="conta">3(x − 4) = 2x + 1</span>');
+  } else if (p === 2) {
+    document.getElementById('aluno-passo1').innerHTML = '<b style="color:#ff7676;">❌ Passo 1 (ERRADO):</b> 3x − 4 = 2x + 1';
+    adicionarPasso('passos2', '⚠️ <strong>Passo 2 — ERRO ENCONTRADO!</strong> Na propriedade distributiva, o 3 deve multiplicar <b>CADA termo</b> dentro do parêntese: <span class="destaque-vermelho">3·x − 3·4 = 3x − 12</span> (e não 3x − 4)');
+  } else if (p === 3) {
+    adicionarPasso('passos2', '✏️ <strong>Passo 3 — Correção:</strong> A equação correta é <span class="conta">3x − 12 = 2x + 1</span>');
+  } else if (p === 4) {
+    adicionarPasso('passos2', '➡️ <strong>Passo 4:</strong> Passando os termos: <span class="conta">3x − 2x = 1 + 12</span>');
+  } else if (p === 5) {
+    adicionarPasso('passos2', '🎯 <strong>Passo 5:</strong> Efetuando: <span class="conta">x = 13</span> ✓');
+    mostrarResposta('resp2');
+  }
+  atualizarContador(2, p, 5);
+}
+
+function reset2() {
+  estado[2] = 0;
+  document.getElementById('aluno-passo1').innerHTML = '<b>Passo 1:</b> 3x − 4 = 2x + 1';
+  document.getElementById('passos2').innerHTML = '';
+  document.getElementById('resp2').classList.remove('visivel');
+  resetarBotao(2, 5);
+}
+
+// =========================================
+// Q3 - 5x - 8 = 2x + 7 (balança)
+// =========================================
+function passo3() {
+  estado[3]++;
+  const p = estado[3];
+  const esq = document.getElementById('prato3-esq');
+  const dir = document.getElementById('prato3-dir');
+  if (p === 1) {
+    adicionarPasso('passos3', '⚖️ <strong>Passo 1:</strong> A equação é uma balança em equilíbrio. Nosso objetivo é <span class="conta">isolar x</span>');
+  } else if (p === 2) {
+    esq.textContent = '5x − 2x';
+    dir.textContent = '7 + 8';
+    adicionarPasso('passos3', '➡️ <strong>Passo 2:</strong> Passamos os termos com x para a esquerda e os números para a direita (trocando os sinais): <span class="conta">5x − 2x = 7 + 8</span>');
+  } else if (p === 3) {
+    esq.textContent = '3x';
+    dir.textContent = '15';
+    adicionarPasso('passos3', '🧮 <strong>Passo 3:</strong> Efetuamos as operações: <span class="conta">3x = 15</span>');
+  } else if (p === 4) {
+    esq.textContent = 'x';
+    dir.textContent = '5';
+    esq.style.background = 'linear-gradient(135deg, #50fa7b, #27ae60)';
+    dir.style.background = 'linear-gradient(135deg, #50fa7b, #27ae60)';
+    dir.style.color = '#fff';
+    esq.style.color = '#fff';
+    adicionarPasso('passos3', '🎯 <strong>Passo 4:</strong> Dividimos ambos os lados por 3: <span class="conta">x = 15 ÷ 3 = 5</span> ✓');
+    mostrarResposta('resp3');
+  }
+  atualizarContador(3, p, 4);
+}
+
+function reset3() {
+  estado[3] = 0;
+  const esq = document.getElementById('prato3-esq');
+  const dir = document.getElementById('prato3-dir');
+  esq.textContent = '5x − 8';
+  dir.textContent = '2x + 7';
+  esq.style.background = '';
+  dir.style.background = '';
+  esq.style.color = '';
+  dir.style.color = '';
+  document.getElementById('passos3').innerHTML = '';
+  document.getElementById('resp3').classList.remove('visivel');
+  resetarBotao(3, 4);
+}
+
+// =========================================
+// Q4 - 2x + 5 = 17 (problema)
+// =========================================
+function passo4() {
+  estado[4]++;
+  const p = estado[4];
+  const cont = document.getElementById('problema4');
+  if (p === 1) {
+    adicionarPasso('passos4', '💡 <strong>Passo 1:</strong> Vamos criar um problema cujo modelo seja <span class="conta">2x + 5 = 17</span>');
+  } else if (p === 2) {
+    cont.innerHTML = `<div class="problema-card">📝 <b>Problema:</b> "Marcos comprou <b>2 cadernos iguais</b> (preço x cada) e mais uma caneta de <b>R$ 5,00</b>. No total, pagou <b>R$ 17,00</b>. Quanto custa cada caderno?"</div>`;
+    adicionarPasso('passos4', '📝 <strong>Passo 2:</strong> Exemplo de problema criado. Cada parte do enunciado vira um pedaço da equação: 2x (cadernos) + 5 (caneta) = 17 (total).');
+  } else if (p === 3) {
+    adicionarPasso('passos4', '➡️ <strong>Passo 3:</strong> Resolvendo. Passamos o 5 para o outro lado: <span class="conta">2x = 17 − 5 = 12</span>');
+  } else if (p === 4) {
+    adicionarPasso('passos4', '➗ <strong>Passo 4:</strong> Dividimos por 2: <span class="conta">x = 12 ÷ 2 = 6</span>');
+  } else if (p === 5) {
+    adicionarPasso('passos4', '🎯 <strong>Passo 5:</strong> Portanto, cada caderno custou <span class="destaque-verde">R$ 6,00</span> ✓');
+    mostrarResposta('resp4');
+  }
+  atualizarContador(4, p, 5);
+}
+
+function reset4() {
+  estado[4] = 0;
+  document.getElementById('problema4').innerHTML = '';
+  document.getElementById('passos4').innerHTML = '';
+  document.getElementById('resp4').classList.remove('visivel');
+  resetarBotao(4, 5);
+}
+
+// =========================================
+// Q5 - 4(x-2) = 2x + 8
+// =========================================
+function passo5() {
+  estado[5]++;
+  const p = estado[5];
+  const cont = document.getElementById('distr5');
+  if (p === 1) {
+    cont.innerHTML = '<span style="color:#ffd700;">4 · x</span> − <span style="color:#ffd700;">4 · 2</span> = 2x + 8';
+    adicionarPasso('passos5', '📦 <strong>Passo 1 — Distributiva:</strong> O 4 multiplica <b>cada termo</b> do parêntese: <span class="conta">4 · x − 4 · 2 = 2x + 8</span>');
+  } else if (p === 2) {
+    cont.innerHTML = '4x − 8 = 2x + 8';
+    adicionarPasso('passos5', '🧮 <strong>Passo 2:</strong> Efetuamos: <span class="conta">4x − 8 = 2x + 8</span>');
+  } else if (p === 3) {
+    cont.innerHTML = '4x − 2x = 8 + 8';
+    adicionarPasso('passos5', '➡️ <strong>Passo 3:</strong> Agrupamos: x à esquerda, números à direita: <span class="conta">4x − 2x = 8 + 8</span>');
+  } else if (p === 4) {
+    cont.innerHTML = '2x = 16';
+    adicionarPasso('passos5', '🧮 <strong>Passo 4:</strong> Efetuamos: <span class="conta">2x = 16</span>');
+  } else if (p === 5) {
+    cont.innerHTML = '<span style="color:#50fa7b; font-size:1.3em;">x = 8</span>';
+    adicionarPasso('passos5', '🎯 <strong>Passo 5:</strong> Dividimos por 2: <span class="conta">x = 8</span> ✓');
+    mostrarResposta('resp5');
+  }
+  atualizarContador(5, p, 5);
+}
+
+function reset5() {
+  estado[5] = 0;
+  document.getElementById('distr5').innerHTML = '';
+  document.getElementById('passos5').innerHTML = '';
+  document.getElementById('resp5').classList.remove('visivel');
+  resetarBotao(5, 5);
+}
+
+// =========================================
+// Q6 - 3x - 2(x-5) = 4 - (x+1)
+// =========================================
+function passo6() {
+  estado[6]++;
+  const p = estado[6];
+  const cont = document.getElementById('distr6');
+  if (p === 1) {
+    cont.innerHTML = '3x <span style="color:#ff7676;">− 2x + 10</span> = 4 <span style="color:#ff7676;">− x − 1</span>';
+    adicionarPasso('passos6', '⚠️ <strong>Passo 1 — Distributiva com cuidado nos sinais:</strong> <span class="destaque-vermelho">−2(x − 5) = −2x + 10</span> (sinal trocado!) e <span class="destaque-vermelho">−(x + 1) = −x − 1</span>');
+  } else if (p === 2) {
+    cont.innerHTML = 'x + 10 = 3 − x';
+    adicionarPasso('passos6', '🧮 <strong>Passo 2:</strong> Agrupamos termos semelhantes em cada lado: <span class="conta">x + 10 = 3 − x</span>');
+  } else if (p === 3) {
+    cont.innerHTML = 'x + x = 3 − 10';
+    adicionarPasso('passos6', '➡️ <strong>Passo 3:</strong> Passamos x para a esquerda e números para a direita: <span class="conta">x + x = 3 − 10</span>');
+  } else if (p === 4) {
+    cont.innerHTML = '2x = −7';
+    adicionarPasso('passos6', '🧮 <strong>Passo 4:</strong> Efetuamos: <span class="conta">2x = −7</span>');
+  } else if (p === 5) {
+    cont.innerHTML = '<span style="color:#50fa7b; font-size:1.3em;">x = −7/2 = −3,5</span>';
+    adicionarPasso('passos6', '🎯 <strong>Passo 5:</strong> Dividimos por 2: <span class="conta">x = −7/2 = −3,5</span> ✓');
+  } else if (p === 6) {
+    adicionarPasso('passos6', '💡 <strong>Dica importante:</strong> Sinal negativo antes do parêntese funciona como "−1" multiplicando: sempre <span class="destaque-vermelho">inverta o sinal de TODOS os termos</span> de dentro.');
+    mostrarResposta('resp6');
+  }
+  atualizarContador(6, p, 6);
+}
+
+function reset6() {
+  estado[6] = 0;
+  document.getElementById('distr6').innerHTML = '';
+  document.getElementById('passos6').innerHTML = '';
+  document.getElementById('resp6').classList.remove('visivel');
+  resetarBotao(6, 6);
+}
+
+// =========================================
+// Q7 - x/4 + x/3 = 7
+// =========================================
+function passo7() {
+  estado[7]++;
+  const p = estado[7];
+  const cont = document.getElementById('frac7');
+  if (p === 1) {
+    cont.innerHTML = '<div class="mmc-box">MMC(4, 3) = 12</div>';
+    adicionarPasso('passos7', '🔢 <strong>Passo 1:</strong> Calculamos o <span class="conta">MMC dos denominadores</span>. MMC(4, 3) = 12');
+  } else if (p === 2) {
+    cont.innerHTML = '<span style="font-family:Cambria Math,serif;">12 · (x/4) + 12 · (x/3) = 12 · 7</span>';
+    adicionarPasso('passos7', '✖️ <strong>Passo 2:</strong> Multiplicamos <b>toda a equação</b> por 12: <span class="conta">12·(x/4) + 12·(x/3) = 12·7</span>');
+  } else if (p === 3) {
+    cont.innerHTML = '3x + 4x = 84';
+    adicionarPasso('passos7', '🧮 <strong>Passo 3:</strong> Simplificamos cada fração: <span class="conta">12÷4 = 3</span> e <span class="conta">12÷3 = 4</span>. Resultado: <span class="conta">3x + 4x = 84</span>');
+  } else if (p === 4) {
+    cont.innerHTML = '7x = 84';
+    adicionarPasso('passos7', '➕ <strong>Passo 4:</strong> Somamos termos semelhantes: <span class="conta">7x = 84</span>');
+  } else if (p === 5) {
+    cont.innerHTML = '<span style="color:#50fa7b; font-size:1.3em;">x = 12</span>';
+    adicionarPasso('passos7', '🎯 <strong>Passo 5:</strong> Dividimos por 7: <span class="conta">x = 84 ÷ 7 = 12</span> ✓');
+    mostrarResposta('resp7');
+  }
+  atualizarContador(7, p, 5);
+}
+
+function reset7() {
+  estado[7] = 0;
+  document.getElementById('frac7').innerHTML = '';
+  document.getElementById('passos7').innerHTML = '';
+  document.getElementById('resp7').classList.remove('visivel');
+  resetarBotao(7, 5);
+}
+
+// =========================================
+// Q8 - Doação de livros
+// =========================================
+function passo8() {
+  estado[8]++;
+  const p = estado[8];
+  const cont = document.getElementById('prob8');
+  if (p === 1) {
+    cont.innerHTML = '<span style="font-family:Cambria Math,serif;">(1/4)x + (2/5)x + 21 = x</span>';
+    adicionarPasso('passos8', '📚 <strong>Passo 1 — Equação do problema:</strong> A soma das contribuições é igual ao total. <span class="conta">(1/4)x + (2/5)x + 21 = x</span>');
+  } else if (p === 2) {
+    cont.innerHTML = '<div class="mmc-box">MMC(4, 5) = 20</div>';
+    adicionarPasso('passos8', '🔢 <strong>Passo 2:</strong> MMC dos denominadores: <span class="conta">MMC(4, 5) = 20</span>');
+  } else if (p === 3) {
+    cont.innerHTML = '5x + 8x + 420 = 20x';
+    adicionarPasso('passos8', '✖️ <strong>Passo 3:</strong> Multiplicamos toda a equação por 20: <span class="conta">20·(x/4) + 20·(2x/5) + 20·21 = 20x</span> → <span class="conta">5x + 8x + 420 = 20x</span>');
+  } else if (p === 4) {
+    cont.innerHTML = '13x + 420 = 20x';
+    adicionarPasso('passos8', '➕ <strong>Passo 4:</strong> Somamos os termos com x do lado esquerdo: <span class="conta">13x + 420 = 20x</span>');
+  } else if (p === 5) {
+    cont.innerHTML = '420 = 7x';
+    adicionarPasso('passos8', '➡️ <strong>Passo 5:</strong> Passamos 13x para o lado direito: <span class="conta">420 = 20x − 13x = 7x</span>');
+  } else if (p === 6) {
+    cont.innerHTML = '<span style="color:#50fa7b; font-size:1.3em;">x = 60 livros</span>';
+    adicionarPasso('passos8', '🎯 <strong>Passo 6:</strong> Dividimos por 7: <span class="conta">x = 420 ÷ 7 = 60</span>. A escola arrecadou <span class="destaque-verde">60 livros</span> no total ✓');
+    mostrarResposta('resp8');
+  }
+  atualizarContador(8, p, 6);
+}
+
+function reset8() {
+  estado[8] = 0;
+  document.getElementById('prob8').innerHTML = '';
+  document.getElementById('passos8').innerHTML = '';
+  document.getElementById('resp8').classList.remove('visivel');
+  resetarBotao(8, 6);
+}
+
+// =========================================
+// Q9 - Pares ordenados (plano)
+// =========================================
+function passo9() {
+  estado[9]++;
+  const p = estado[9];
+  const pares = document.getElementById('pares9');
+  const linhas = document.getElementById('linhas9');
+  if (p === 1) {
+    linhas.style.opacity = '1';
+    linhas.style.transition = 'opacity 0.8s';
+    adicionarPasso('passos9', '📍 <strong>Passo 1 — Como ler um ponto:</strong> primeiro a coordenada x (horizontal) e depois y (vertical). Formato: <span class="conta">(x, y)</span>. Linhas tracejadas mostram a leitura.');
+  } else if (p === 2) {
+    pares.innerHTML += '<div class="par-ordenado" style="color:#e74c3c;">P = (−4, 2)</div>';
+    adicionarPasso('passos9', '🔴 <strong>Ponto P:</strong> 4 unidades à esquerda de y (x = −4) e 2 acima de x (y = 2) → <span class="conta">P(−4, 2)</span>');
+  } else if (p === 3) {
+    pares.innerHTML += '<div class="par-ordenado" style="color:#3498db;">Q = (3, 5)</div>';
+    adicionarPasso('passos9', '🔵 <strong>Ponto Q:</strong> 3 à direita (x = 3) e 5 acima (y = 5) → <span class="conta">Q(3, 5)</span>');
+  } else if (p === 4) {
+    pares.innerHTML += '<div class="par-ordenado" style="color:#27ae60;">R = (−2, −3)</div>';
+    adicionarPasso('passos9', '🟢 <strong>Ponto R:</strong> 2 à esquerda (x = −2) e 3 abaixo (y = −3) → <span class="conta">R(−2, −3)</span>');
+  } else if (p === 5) {
+    pares.innerHTML += '<div class="par-ordenado" style="color:#9b59b6;">S = (5, −1)</div>';
+    adicionarPasso('passos9', '🟣 <strong>Ponto S:</strong> 5 à direita (x = 5) e 1 abaixo (y = −1) → <span class="conta">S(5, −1)</span>');
+    mostrarResposta('resp9');
+  }
+  atualizarContador(9, p, 5);
+}
+
+function reset9() {
+  estado[9] = 0;
+  document.getElementById('pares9').innerHTML = '';
+  document.getElementById('linhas9').style.opacity = '0';
+  document.getElementById('passos9').innerHTML = '';
+  document.getElementById('resp9').classList.remove('visivel');
+  resetarBotao(9, 5);
+}
+
+// =========================================
+// Q10 - Quadrantes
+// =========================================
+function passo10() {
+  estado[10]++;
+  const p = estado[10];
+  const cont = document.getElementById('quadrantes10');
+  if (p === 1) {
+    cont.innerHTML = `<div style="background:rgba(255,255,255,0.05); padding:15px; border-radius:10px; max-width:500px; margin:0 auto;">
+      <b style="color:#64c8ff;">📐 Lembrete dos quadrantes:</b><br>
+      <span class="quadrante-info q1">1º Q: x > 0 e y > 0</span>
+      <span class="quadrante-info q2">2º Q: x < 0 e y > 0</span><br>
+      <span class="quadrante-info q3">3º Q: x < 0 e y < 0</span>
+      <span class="quadrante-info q4">4º Q: x > 0 e y < 0</span><br>
+      <span class="quadrante-info eixo">y = 0 → eixo x</span>
+      <span class="quadrante-info eixo">x = 0 → eixo y</span>
+      <span class="quadrante-info origem">(0,0) → origem</span>
+    </div>`;
+    adicionarPasso('passos10', '📐 <strong>Passo 1 — Regras:</strong> O sinal de cada coordenada define o quadrante.');
+  } else if (p === 2) {
+    cont.innerHTML += '<div class="par-ordenado" style="color:#ffd700;">A(6, 0) → eixo x</div>';
+    adicionarPasso('passos10', '<strong>A(6, 0):</strong> y = 0 → o ponto está <span class="destaque-verde">sobre o eixo x</span>');
+  } else if (p === 3) {
+    cont.innerHTML += '<div class="par-ordenado" style="color:#ffb86c;">B(−2, 7) → 2º Q</div>';
+    adicionarPasso('passos10', '<strong>B(−2, 7):</strong> x < 0 e y > 0 → <span class="destaque-verde">2º quadrante</span>');
+  } else if (p === 4) {
+    cont.innerHTML += '<div class="par-ordenado" style="color:#ff79c6;">C(−4, −5) → 3º Q</div>';
+    adicionarPasso('passos10', '<strong>C(−4, −5):</strong> x < 0 e y < 0 → <span class="destaque-verde">3º quadrante</span>');
+  } else if (p === 5) {
+    cont.innerHTML += '<div class="par-ordenado" style="color:#fff;">D(0, 0) → origem</div>';
+    adicionarPasso('passos10', '<strong>D(0, 0):</strong> ambas zero → <span class="destaque-verde">origem do sistema</span>');
+  } else if (p === 6) {
+    cont.innerHTML += '<div class="par-ordenado" style="color:#ffd700;">E(0, −3) → eixo y</div>';
+    adicionarPasso('passos10', '<strong>E(0, −3):</strong> x = 0 → <span class="destaque-verde">sobre o eixo y</span>');
+  } else if (p === 7) {
+    cont.innerHTML += '<div class="par-ordenado" style="color:#50fa7b;">F(8, 4) → 1º Q</div>';
+    adicionarPasso('passos10', '<strong>F(8, 4):</strong> x > 0 e y > 0 → <span class="destaque-verde">1º quadrante</span>');
+    mostrarResposta('resp10');
+  }
+  atualizarContador(10, p, 7);
+}
+
+function reset10() {
+  estado[10] = 0;
+  document.getElementById('quadrantes10').innerHTML = '';
+  document.getElementById('passos10').innerHTML = '';
+  document.getElementById('resp10').classList.remove('visivel');
+  resetarBotao(10, 7);
+}
+
+// =========================================
+// Q11 - x + 2y = 10
+// =========================================
+function passo11() {
+  estado[11]++;
+  const p = estado[11];
+  const cont = document.getElementById('pares11');
+  if (p === 1) {
+    adicionarPasso('passos11', '🔍 <strong>Passo 1 — Isolando x:</strong> Da equação x + 2y = 10, temos <span class="conta">x = 10 − 2y</span>');
+  } else if (p === 2) {
+    adicionarPasso('passos11', '📊 <strong>Passo 2 — Restrição:</strong> Como x e y devem ser <span class="destaque-vermelho">inteiros não negativos</span> (≥ 0), precisamos <span class="conta">10 − 2y ≥ 0</span>, ou seja, <span class="conta">y ≤ 5</span>. Testamos y = 0, 1, 2, 3, 4, 5.');
+  } else if (p === 3) {
+    cont.innerHTML += '<div class="par-ordenado">y = 0 → x = 10 → (10, 0)</div>';
+    adicionarPasso('passos11', '<strong>y = 0:</strong> x = 10 − 0 = 10 → par <span class="conta">(10, 0)</span>');
+  } else if (p === 4) {
+    cont.innerHTML += '<div class="par-ordenado">y = 1 → x = 8 → (8, 1)</div>';
+    adicionarPasso('passos11', '<strong>y = 1:</strong> x = 10 − 2 = 8 → par <span class="conta">(8, 1)</span>');
+  } else if (p === 5) {
+    cont.innerHTML += '<div class="par-ordenado">y = 2 → x = 6 → (6, 2)</div>';
+    adicionarPasso('passos11', '<strong>y = 2:</strong> x = 10 − 4 = 6 → par <span class="conta">(6, 2)</span>');
+  } else if (p === 6) {
+    cont.innerHTML += '<div class="par-ordenado">y = 3 → x = 4 → (4, 3)</div>';
+    adicionarPasso('passos11', '<strong>y = 3:</strong> x = 10 − 6 = 4 → par <span class="conta">(4, 3)</span>');
+  } else if (p === 7) {
+    cont.innerHTML += '<div class="par-ordenado">y = 4 → x = 2 → (2, 4)</div>';
+    adicionarPasso('passos11', '<strong>y = 4:</strong> x = 10 − 8 = 2 → par <span class="conta">(2, 4)</span>');
+  } else if (p === 8) {
+    cont.innerHTML += '<div class="par-ordenado">y = 5 → x = 0 → (0, 5)</div>';
+    adicionarPasso('passos11', '🎯 <strong>Passo 8:</strong> <strong>y = 5:</strong> x = 10 − 10 = 0 → par <span class="conta">(0, 5)</span>. Total: <span class="destaque-verde">6 pares</span> ✓');
+    mostrarResposta('resp11');
+  }
+  atualizarContador(11, p, 8);
+}
+
+function reset11() {
+  estado[11] = 0;
+  document.getElementById('pares11').innerHTML = '';
+  document.getElementById('passos11').innerHTML = '';
+  document.getElementById('resp11').classList.remove('visivel');
+  resetarBotao(11, 8);
+}
+
+// =========================================
+// Q12 - Retângulo (perímetro e área)
+// =========================================
+function passo12() {
+  estado[12]++;
+  const p = estado[12];
+  const medidas = document.getElementById('medidas12');
+  if (p === 1) {
+    adicionarPasso('passos12', '📐 <strong>Passo 1 — Identificando os vértices:</strong> A(−1, 1), B(5, 1), C(5, 4), D(−1, 4)');
+  } else if (p === 2) {
+    medidas.style.opacity = '1';
+    medidas.style.transition = 'opacity 0.8s';
+    adicionarPasso('passos12', '📏 <strong>Passo 2 — Base AB (horizontal):</strong> diferença das coordenadas x = <span class="conta">5 − (−1) = 6 cm</span>');
+  } else if (p === 3) {
+    adicionarPasso('passos12', '📏 <strong>Passo 3 — Altura AD (vertical):</strong> diferença das coordenadas y = <span class="conta">4 − 1 = 3 cm</span>');
+  } else if (p === 4) {
+    adicionarPasso('passos12', '🔢 <strong>Passo 4 — Perímetro:</strong> P = 2·(base + altura) = <span class="conta">2 · (6 + 3) = 2 · 9 = 18 cm</span>');
+  } else if (p === 5) {
+    adicionarPasso('passos12', '🔢 <strong>Passo 5 — Área:</strong> A = base × altura = <span class="conta">6 × 3 = 18 cm²</span> ✓');
+    mostrarResposta('resp12');
+  }
+  atualizarContador(12, p, 5);
+}
+
+function reset12() {
+  estado[12] = 0;
+  document.getElementById('medidas12').style.opacity = '0';
+  document.getElementById('passos12').innerHTML = '';
+  document.getElementById('resp12').classList.remove('visivel');
+  resetarBotao(12, 5);
+}
+
+// =========================================
+// Q13 - V/F congruência
+// =========================================
+function passo13() {
+  estado[13]++;
+  const p = estado[13];
+  const tab = document.getElementById('tabela13');
+  if (p === 1) {
+    tab.innerHTML = `<tr><td class="letra">a)</td><td>Três lados iguais → congruentes (LLL).</td><td class="resposta v">V ✓</td></tr>`;
+    adicionarPasso('passos13', '✅ <strong>Item (a) — VERDADEIRO:</strong> Caso <span class="conta">LLL (Lado-Lado-Lado)</span> garante congruência quando os 3 lados correspondentes são iguais.');
+  } else if (p === 2) {
+    tab.innerHTML += `<tr><td class="letra">b)</td><td>LAL: dois lados e qualquer ângulo igual.</td><td class="resposta f">F ✗</td></tr>`;
+    adicionarPasso('passos13', '⚠️ <strong>Item (b) — FALSO:</strong> No caso <span class="conta">LAL</span>, o ângulo precisa estar <span class="destaque-vermelho">COMPREENDIDO entre os dois lados</span> congruentes. Qualquer ângulo em qualquer posição não basta.');
+  } else if (p === 3) {
+    tab.innerHTML += `<tr><td class="letra">c)</td><td>Em ALA, o lado fica entre os dois ângulos.</td><td class="resposta v">V ✓</td></tr>`;
+    adicionarPasso('passos13', '✅ <strong>Item (c) — VERDADEIRO:</strong> No caso <span class="conta">ALA (Ângulo-Lado-Ângulo)</span>, o lado congruente fica entre os dois ângulos.');
+  } else if (p === 4) {
+    tab.innerHTML += `<tr><td class="letra">d)</td><td>Três ângulos iguais (AAA) → congruentes.</td><td class="resposta f">F ✗</td></tr>`;
+    adicionarPasso('passos13', '⚠️ <strong>Item (d) — FALSO:</strong> Triângulos com 3 ângulos iguais são <span class="destaque-vermelho">SEMELHANTES</span> (mesma forma), mas <b>não necessariamente congruentes</b> (podem ter tamanhos diferentes). <span class="conta">AAA NÃO é caso de congruência</span>.');
+    mostrarResposta('resp13');
+  }
+  atualizarContador(13, p, 4);
+}
+
+function reset13() {
+  estado[13] = 0;
+  document.getElementById('tabela13').innerHTML = '';
+  document.getElementById('passos13').innerHTML = '';
+  document.getElementById('resp13').classList.remove('visivel');
+  resetarBotao(13, 4);
+}
+
+// =========================================
+// Q14 - Triângulos congruentes (encontrar x)
+// =========================================
+function passo14() {
+  estado[14]++;
+  const p = estado[14];
+  if (p === 1) {
+    adicionarPasso('passos14', '🔍 <strong>Passo 1:</strong> Como os triângulos são <span class="conta">congruentes</span>, os lados correspondentes têm medidas iguais: <span class="destaque-verde">AB = DE</span>');
+  } else if (p === 2) {
+    adicionarPasso('passos14', '✏️ <strong>Passo 2 — Equacionando:</strong> <span class="conta">2x + 1 = x + 9</span>');
+  } else if (p === 3) {
+    adicionarPasso('passos14', '➡️ <strong>Passo 3:</strong> Passamos x para a esquerda e números para a direita: <span class="conta">2x − x = 9 − 1</span>');
+  } else if (p === 4) {
+    adicionarPasso('passos14', '🧮 <strong>Passo 4:</strong> Efetuamos: <span class="conta">x = 8</span>');
+  } else if (p === 5) {
+    adicionarPasso('passos14', '🎯 <strong>Passo 5 — Substituindo x = 8</strong> em AB = 2x + 1: <span class="conta">AB = 2(8) + 1 = 17 cm</span> ✓');
+    mostrarResposta('resp14');
+  }
+  atualizarContador(14, p, 5);
+}
+
+function reset14() {
+  estado[14] = 0;
+  document.getElementById('passos14').innerHTML = '';
+  document.getElementById('resp14').classList.remove('visivel');
+  resetarBotao(14, 5);
+}
+
+// =========================================
+// Q15 - Demonstração LLL
+// =========================================
+function passo15() {
+  estado[15]++;
+  const p = estado[15];
+  const cont = document.getElementById('info15');
+  if (p === 1) {
+    adicionarPasso('passos15', '🔍 <strong>Passo 1 — Identificando os triângulos:</strong> A diagonal AC divide o quadrilátero em <span class="conta">△ABC</span> (lados AB, BC, AC) e <span class="conta">△CDA</span> (lados CD, DA, AC).');
+  } else if (p === 2) {
+    cont.innerHTML = '<div class="quadrante-info" style="border-left-color:#e74c3c;">📏 <b>AB ≡ CD</b> (dado no enunciado)</div>';
+    adicionarPasso('passos15', '✅ <strong>Passo 2 — Primeira congruência:</strong> O enunciado afirma <span class="conta">AB ≡ CD</span> (marcação simples vermelha)');
+  } else if (p === 3) {
+    cont.innerHTML += '<div class="quadrante-info" style="border-left-color:#3498db;">📏 <b>BC ≡ AD</b> (dado no enunciado)</div>';
+    adicionarPasso('passos15', '✅ <strong>Passo 3 — Segunda congruência:</strong> O enunciado afirma <span class="conta">BC ≡ AD</span> (marcação dupla azul)');
+  } else if (p === 4) {
+    cont.innerHTML += '<div class="quadrante-info" style="border-left-color:#9b59b6;">📏 <b>AC ≡ AC</b> (lado comum — propriedade reflexiva)</div>';
+    adicionarPasso('passos15', '💡 <strong>Passo 4 — A chave da solução:</strong> O lado <span class="destaque-verde">AC é comum</span> aos dois triângulos (propriedade reflexiva). Isso é o terceiro par de lados!');
+  } else if (p === 5) {
+    adicionarPasso('passos15', '🎯 <strong>Passo 5 — Conclusão:</strong> Como temos os <span class="conta">três pares de lados respectivamente congruentes</span> (AB≡CD, BC≡AD, AC≡AC), os triângulos são congruentes pelo caso <span class="destaque-verde">LLL</span> ✓');
+    mostrarResposta('resp15');
+  }
+  atualizarContador(15, p, 5);
+}
+
+function reset15() {
+  estado[15] = 0;
+  document.getElementById('info15').innerHTML = '';
+  document.getElementById('passos15').innerHTML = '';
+  document.getElementById('resp15').classList.remove('visivel');
+  resetarBotao(15, 5);
+}
+</script>
+
+
+
+</body></html>
